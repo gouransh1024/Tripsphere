@@ -1,0 +1,62 @@
+name: TripSphere CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-engine:
+    name: Python Pricing & Search Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/python-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+
+  booking-api:
+    name: Express API Tests & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm test
+
+  frontend-web:
+    name: Next.js Frontend Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+
+  docker-verify:
+    name: Docker Image Builds
+    needs: [python-engine, booking-api, frontend-web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config
+      - run: docker build -t tripsphere-python-engine ./services/python-engine
+      - run: docker build -t tripsphere-api ./services/api
+      - run: docker build -t tripsphere-web ./apps/web

@@ -1,0 +1,94 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tripsphere-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tripsphere}
+      POSTGRES_USER: ${POSTGRES_USER:-tripsphere_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_LOCAL_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tripsphere_app} -d ${POSTGRES_DB:-tripsphere}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  redis:
+    image: redis:7-alpine
+    container_name: tripsphere-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  python-engine:
+    build:
+      context: ./services/python-engine
+    container_name: tripsphere-python-engine
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  api:
+    build:
+      context: ./services/api
+    container_name: tripsphere-api
+    environment:
+      NODE_ENV: production
+      API_PORT: 4000
+      DATA_STORE_MODE: ${DATA_STORE_MODE:-memory}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tripsphere_app}:${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_LOCAL_PASSWORD}@postgres:5432/${POSTGRES_DB:-tripsphere}
+      REDIS_URL: redis://redis:6379
+      PYTHON_ENGINE_URL: http://python-engine:8000
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-CHANGE_ME_ACCESS_SECRET_MIN_32_CHARS}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-CHANGE_ME_REFRESH_SECRET_MIN_32_CHARS}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-CHANGE_ME_WEBHOOK_HMAC_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      python-engine:
+        condition: service_healthy
+    networks:
+      - internal
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
+    container_name: tripsphere-web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - internal
+
+volumes:
+  pgdata:
+  redisdata:
+
+networks:
+  internal:
+    driver: bridge
