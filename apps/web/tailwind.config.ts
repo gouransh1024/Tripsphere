@@ -11,9 +11,9 @@ module.exports = {
           soft: '#3B281E',
         },
         umber: {
-          DEFAULT: '#6B4A35',
-          light: '#8C6244',
-          muted: '#A88972',
+          DEFAULT: '#4A3325',
+          light: '#6B4A35',
+          muted: '#5C4030',
         },
         olive: {
           DEFAULT: '#4F5D3A',
@@ -24,7 +24,7 @@ module.exports = {
         sand: {
           DEFAULT: '#F7F4EE',
           warm: '#EFE9DE',
-          border: '#DDD5C7',
+          border: '#CFC4B2',
         },
       },
       fontFamily: {
@@ -32,8 +32,8 @@ module.exports = {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
       boxShadow: {
-        editorial: '0 10px 30px -10px rgba(22, 20, 18, 0.12)',
-        elevated: '0 20px 45px -15px rgba(46, 31, 24, 0.22)',
+        editorial: '0 8px 24px -8px rgba(22, 20, 18, 0.12)',
+        elevated: '0 18px 40px -12px rgba(46, 31, 24, 0.22)',
       },
     },
   },
