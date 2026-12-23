@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "TripSphere API v1.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end collection for TripSphere search, holds, reservations, sandbox payments, cancellations, and manager portal."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "holdId", "value": "" },
+    { "key": "reservationId", "value": "" },
+    { "key": "providerIntentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "http://localhost:4000/health" }
+    },
+    {
+      "name": "2. Login (Traveler)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"traveler@tripsphere.demo\",\"password\":\"Traveler123!\"}" },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "3. Search Properties",
+      "request": { "method": "GET", "url": "{{baseUrl}}/properties?q=tuscany&guests=2" }
+    },
+    {
+      "name": "4. Create Inventory Hold",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"roomTypeId\":\"rt-olivo-courtyard\",\"ratePlanId\":\"rp-rt-olivo-courtyard-flex\",\"checkIn\":\"2027-01-10\",\"checkOut\":\"2027-01-13\",\"roomsCount\":1,\"guestsCount\":2}"
+        },
+        "url": "{{baseUrl}}/holds"
+      }
+    },
+    {
+      "name": "5. Create Reservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"holdId\":\"{{holdId}}\",\"guests\":[{\"fullName\":\"Aarav Mehta\",\"email\":\"traveler@tripsphere.demo\",\"isPrimary\":true}]}"
+        },
+        "url": "{{baseUrl}}/reservations"
+      }
+    },
+    {
+      "name": "6. Complete Sandbox Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"providerIntentId\":\"{{providerIntentId}}\",\"outcome\":\"succeeded\"}"
+        },
+        "url": "{{baseUrl}}/payments/sandbox/complete"
+      }
+    },
+    {
+      "name": "7. Cancel Reservation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"reason\":\"Plans changed\"}" },
+        "url": "{{baseUrl}}/reservations/{{reservationId}}/cancel"
+      }
+    }
+  ]
+}
