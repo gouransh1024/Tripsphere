@@ -177,13 +177,13 @@ export default function CheckoutPage() {
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-olive/30 bg-olive-tint/60 px-5 py-3">
-        <div className="flex items-center gap-2 text-sm font-medium text-olive-deep">
-          <Clock className="h-4 w-4" />
+    <div className="page-container max-w-[1200px] py-10">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-olive/30 bg-olive-tint/70 px-6 py-4">
+        <div className="flex items-center gap-2.5 text-[15px] font-medium text-olive-deep">
+          <Clock className="h-5 w-5" />
           Inventory Hold Active — expires in <span className="font-mono font-bold">{mm}:{ss}</span>
         </div>
-        <span className="text-xs text-espresso/80">Room locked exclusively for your session</span>
+        <span className="text-[14px] text-espresso/85">Room locked exclusively for your session</span>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
@@ -260,7 +260,7 @@ export default function CheckoutPage() {
           <div className="card-editorial p-6">
             <h2 className="font-serif text-xl font-semibold text-espresso">{session.propertyName}</h2>
             <p className="mt-1 text-sm text-olive-deep font-medium">{session.roomName}</p>
-            <div className="mt-4 space-y-2 border-t border-sand-border pt-4 text-xs text-espresso">
+            <div className="mt-4 space-y-2.5 border-t border-sand-border pt-4 text-[14px] text-espresso">
               <div className="flex justify-between"><span>Check-in</span><span className="font-medium">{session.checkIn}</span></div>
               <div className="flex justify-between"><span>Check-out</span><span className="font-medium">{session.checkOut}</span></div>
               <div className="flex justify-between"><span>Guests</span><span className="font-medium">{session.guests}</span></div>

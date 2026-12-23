@@ -122,18 +122,18 @@ export default function PropertyDetailPage() {
   const quote = quoteQuery.data?.quote;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-umber hover:text-olive-deep">
+    <div className="page-container py-10">
+      <Link href="/" className="inline-flex items-center gap-2 text-[15px] font-medium text-umber hover:text-olive-deep">
         <ArrowLeft className="h-4 w-4" />
         Back to explore
       </Link>
 
       {/* Header & Gallery */}
-      <div className="mt-4 grid gap-6 lg:grid-cols-12">
+      <div className="mt-5 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <div className="grid gap-3 sm:grid-cols-2">
             {property.imageUrls.map((url, idx) => (
-              <div key={url} className={`overflow-hidden rounded-2xl bg-espresso ${idx === 0 ? 'sm:col-span-2 h-80' : 'h-48'}`}>
+              <div key={url} className={`overflow-hidden rounded-2xl bg-espresso ${idx === 0 ? 'sm:col-span-2 h-[380px]' : 'h-60'}`}>
                 <img src={url} alt={`${property.name} ${idx + 1}`} className="h-full w-full object-cover" />
               </div>
             ))}
@@ -163,7 +163,7 @@ export default function PropertyDetailPage() {
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-espresso/90">{property.description}</p>
+          <p className="mt-5 text-[16px] leading-relaxed text-espresso/90">{property.description}</p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             {property.amenities.map((a) => (
@@ -174,7 +174,7 @@ export default function PropertyDetailPage() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-xl border border-sand-border bg-sand-warm/70 p-4 text-xs text-espresso">
+          <div className="mt-6 rounded-xl border border-sand-border bg-sand-warm/80 p-5 text-[14px] text-espresso">
             <div className="flex items-center gap-2 font-semibold">
               <ShieldCheck className="h-4 w-4 text-olive" />
               Cancellation Policy: {policy.name}
@@ -307,7 +307,7 @@ export default function PropertyDetailPage() {
             </div>
 
             {quote && (
-              <div className="mt-5 space-y-2 rounded-xl bg-sand-warm/70 p-4 text-xs text-espresso">
+              <div className="mt-5 space-y-2.5 rounded-xl bg-sand-warm/80 p-5 text-[14px] text-espresso">
                 <div className="flex justify-between">
                   <span>Stay Subtotal ({quote.nights} nights)</span>
                   <span className="font-medium">${quote.subtotalBeforeDiscount.toFixed(2)}</span>

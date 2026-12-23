@@ -6,11 +6,12 @@
   html {
     background-color: #f7f4ee;
     color: #161412;
+    font-size: 16px;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-sand text-obsidian font-sans antialiased selection:bg-olive/20 selection:text-obsidian;
+    @apply bg-sand text-obsidian font-sans text-base leading-relaxed antialiased overflow-x-hidden selection:bg-olive/20 selection:text-obsidian;
   }
 
   h1, h2, h3, .font-display {
@@ -19,25 +20,28 @@
 }
 
 @layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
   .btn-olive {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-olive px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-olive-deep focus:outline-none focus:ring-2 focus:ring-olive/40 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-olive px-5 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-olive-deep focus:outline-none focus:ring-2 focus:ring-olive/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-espresso {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-espresso px-5 py-2.5 text-sm font-medium text-sand transition-all duration-200 hover:bg-obsidian focus:outline-none focus:ring-2 focus:ring-espresso/40 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-espresso px-5 py-3 text-[15px] font-medium text-sand transition-all duration-200 hover:bg-obsidian focus:outline-none focus:ring-2 focus:ring-espresso/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-sand-border bg-white px-4 py-2 text-sm font-medium text-espresso transition-all duration-200 hover:border-olive hover:bg-olive-tint/60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sand-border bg-white px-4 py-2.5 text-[15px] font-medium text-espresso transition-all duration-200 hover:border-olive hover:bg-olive-tint/60;
   }
   .card-editorial {
     @apply rounded-2xl border border-sand-border bg-white shadow-editorial;
   }
   .input-warm {
-    @apply w-full rounded-lg border border-sand-border bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-umber-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20;
+    @apply w-full rounded-xl border border-sand-border bg-white px-4 py-3 text-[15px] text-obsidian placeholder:text-umber-muted focus:border-olive focus:outline-none focus:ring-2 focus:ring-olive/20;
   }
   .badge-olive {
-    @apply inline-flex items-center gap-1 rounded-full bg-olive-tint px-2.5 py-0.5 text-xs font-medium text-olive-deep;
+    @apply inline-flex items-center gap-1.5 rounded-full bg-olive-tint px-3 py-1 text-[13px] font-medium text-olive-deep;
   }
   .badge-umber {
-    @apply inline-flex items-center gap-1 rounded-full bg-sand-warm px-2.5 py-0.5 text-xs font-medium text-espresso;
+    @apply inline-flex items-center gap-1.5 rounded-full bg-sand-warm px-3 py-1 text-[13px] font-medium text-espresso;
   }
 }

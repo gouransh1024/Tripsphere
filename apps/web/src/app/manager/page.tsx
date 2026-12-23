@@ -78,10 +78,10 @@ export default function ManagerPortalPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="page-container py-10">
       <div className="border-b border-sand-border pb-5">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-olive">Operations Console</div>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-obsidian">Property Manager Portal</h1>
+        <div className="text-[13px] font-semibold uppercase tracking-[0.18em] text-olive">Operations Console</div>
+        <h1 className="mt-1 font-serif text-3xl font-semibold text-obsidian sm:text-4xl">Property Manager Portal</h1>
       </div>
 
       {isLoading && <div className="mt-8 h-40 animate-pulse rounded-2xl bg-sand-warm" />}
@@ -151,7 +151,7 @@ export default function ManagerPortalPage() {
                 <h2 className="font-serif text-xl font-semibold text-espresso">Recent Reservations</h2>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-left text-[14px]">
                   <thead className="bg-sand-warm text-umber uppercase tracking-wider">
                     <tr>
                       <th className="px-4 py-3">Ref</th>
@@ -186,7 +186,7 @@ export default function ManagerPortalPage() {
           {/* Audit Log */}
           <div className="mt-8 card-editorial p-6">
             <h2 className="font-serif text-xl font-semibold text-espresso">Recent Audit Events</h2>
-            <div className="mt-3 space-y-2 text-xs">
+            <div className="mt-3 space-y-2.5 text-[14px]">
               {data.auditLogs.length === 0 && <p className="text-umber">No audit events recorded yet.</p>}
               {data.auditLogs.slice(0, 10).map((a) => (
                 <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-sand-warm/60 px-3 py-2">

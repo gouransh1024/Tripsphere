@@ -85,13 +85,13 @@ export default function ItinerariesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="page-container py-10">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-sand-border pb-5">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-obsidian">My Itineraries</h1>
-          <p className="mt-1 text-sm text-umber">Welcome back, {user.fullName}. Manage your upcoming and past stays.</p>
+          <h1 className="font-serif text-3xl font-semibold text-obsidian sm:text-4xl">My Itineraries</h1>
+          <p className="mt-1 text-[15px] text-umber">Welcome back, {user.fullName}. Manage your upcoming and past stays.</p>
         </div>
-        <Link href="/" className="btn-outline text-xs">Book Another Stay</Link>
+        <Link href="/" className="btn-outline">Book Another Stay</Link>
       </div>
 
       {msg && (
@@ -132,7 +132,7 @@ export default function ItinerariesPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-sand-border pt-3 text-xs">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-sand-border pt-4 text-[14px]">
                 <div className="inline-flex items-center gap-1.5 text-espresso">
                   <Calendar className="h-3.5 w-3.5 text-olive" />
                   {r.checkIn} → {r.checkOut}

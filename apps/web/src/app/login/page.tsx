@@ -40,8 +40,8 @@ function LoginContent() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <div className="card-editorial p-8">
+    <div className="mx-auto w-full max-w-lg px-5 py-16">
+      <div className="card-editorial p-8 sm:p-10">
         <h1 className="font-serif text-3xl font-semibold text-obsidian">
           {mode === 'login' ? 'Welcome back' : 'Create account'}
         </h1>
@@ -51,7 +51,7 @@ function LoginContent() {
             : 'Join TripSphere to book curated estates.'}
         </p>
 
-        <div className="mt-5 flex rounded-lg bg-sand-warm p-1 text-xs font-medium">
+        <div className="mt-5 flex rounded-xl bg-sand-warm p-1 text-[14px] font-medium">
           <button
             type="button"
             onClick={() => setMode('login')}
@@ -93,10 +93,10 @@ function LoginContent() {
 
         {mode === 'login' && (
           <div className="mt-6 border-t border-sand-border pt-4">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-umber-muted">
+            <div className="text-[12px] font-semibold uppercase tracking-wider text-umber-muted">
               Quick-fill Synthetic Demo Roles
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
               {DEMO_ACCOUNTS.map((acc) => (
                 <button
                   key={acc.label}
@@ -105,7 +105,7 @@ function LoginContent() {
                     setEmail(acc.email);
                     setPassword(acc.pass);
                   }}
-                  className="btn-outline justify-start px-3 py-1.5 text-xs"
+                  className="btn-outline justify-start px-3.5 py-2 text-[14px]"
                 >
                   {acc.label}
                 </button>
